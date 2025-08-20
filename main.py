@@ -27,6 +27,13 @@ def main():
             if event.type == pygame.QUIT:
                 return
         updateable.update(dt)
+        for asteroid in asteroids:
+            if (
+                asteroid.position.distance_to(player.position)
+                < player.radius + asteroid.radius
+            ):
+                print("Game over!")
+                exit()
         screen.fill((0, 0, 0))
         for item in drawable:
             item.draw(screen)
