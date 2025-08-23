@@ -37,6 +37,14 @@ def main():
             ):
                 print("Game over!")
                 exit()
+        for asteroid in asteroids:
+            for bullet in shotgroup:
+                if (
+                    asteroid.position.distance_to(bullet.position)
+                    < bullet.radius + asteroid.radius
+                ):
+                    asteroid.kill()
+                    bullet.kill()
         screen.fill((0, 0, 0))
         for item in drawable:
             item.draw(screen)
