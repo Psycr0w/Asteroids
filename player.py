@@ -2,7 +2,13 @@ import pygame
 from pygame.sprite import groupcollide
 from circleshape import CircleShape
 from shot import Shot
-from constants import PLAYER_RADIUS, PLAYER_TURN_SPEED, PLAYER_SPEED, PLAYER_SHOT_SPEED
+from constants import (
+    PLAYER_RADIUS,
+    PLAYER_TURN_SPEED,
+    PLAYER_SPEED,
+    PLAYER_SHOT_SPEED,
+    PLAYER_SHOT_COOLDOWN,
+)
 
 
 class Player(CircleShape, pygame.sprite.Sprite):
@@ -10,6 +16,7 @@ class Player(CircleShape, pygame.sprite.Sprite):
         super().__init__(x, y, PLAYER_RADIUS)
         pygame.sprite.Sprite.__init__(self)
         self.rotation = 0
+        self.timer = 0
 
         # in the player class
 
@@ -41,10 +48,16 @@ class Player(CircleShape, pygame.sprite.Sprite):
         if keys[pygame.K_SPACE]:
             self.shoot()
 
+        self.timer -= dt
+
     def move(self, dt):
         forward = pygame.Vector2(0, 1).rotate(self.rotation)
         self.position += forward * PLAYER_SPEED * dt
 
     def shoot(self):
-        boom = Shot(self.position.x, self.position.y)
-        boom.velocity = pygame.Vector2(0, 1).rotate(self.rotation) * PLAYER_SHOT_SPEED
+        if self.timer <= 0:
+            boom = Shot(self.position.x, self.position.y)
+            boom.velocity = (
+                pygame.Vector2(0, 1).rotate(self.rotation) * PLAYER_SHOT_SPEED
+            )
+            self.timer = PLAYER_SHOT_COOLDOWN
