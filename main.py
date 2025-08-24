@@ -43,7 +43,7 @@ def main():
                     asteroid.position.distance_to(bullet.position)
                     < bullet.radius + asteroid.radius
                 ):
-                    asteroid.kill()
+                    asteroid.split()
                     bullet.kill()
         screen.fill((0, 0, 0))
         for item in drawable:
